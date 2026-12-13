@@ -109,7 +109,7 @@ jobs:
 
       - name: deb, rpm and Arch packages
         env:
-          MAINTAINER: ${{ github.repository_owner }} <${{ github.repository_owner }}@users.noreply.github.com>
+          MAINTAINER: Mattia Patruno <m3ttiw@gmail.com>
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
           curl -sSfL -o /tmp/nfpm.deb "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_amd64.deb"
@@ -133,7 +133,7 @@ jobs:
           sed -e "s/@VERSION@/$VERSION/" \
               -e "s/@SHA256@/$sum/" \
               -e "s|@REPO@|${{ github.repository }}|" \
-              -e "s|@MAINTAINER@|${{ github.repository_owner }}|" \
+              -e "s|@MAINTAINER@|Mattia Patruno <m3ttiw@gmail.com>|" \
               packaging/arch/PKGBUILD.in > dist/PKGBUILD
 
       - uses: actions/upload-artifact@v7

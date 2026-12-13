@@ -1,0 +1,43 @@
+# deb, rpm and Arch packages from the same linux-x64 publish output.
+# VERSION, MAINTAINER and REPO_URL come from the release workflow.
+name: ringo
+arch: amd64
+platform: linux
+version: ${VERSION}
+release: 1
+section: utils
+priority: optional
+maintainer: ${MAINTAINER}
+description: Tray timer with a progress ring and a Pomodoro mode.
+homepage: ${REPO_URL}
+license: MIT
+
+contents:
+  - src: ./dist/linux-x64/
+    dst: /usr/lib/ringo/
+    type: tree
+
+  - src: ./packaging/linux/ringo
+    dst: /usr/bin/ringo
+    file_info:
+      mode: 0755
+
+  - src: ./packaging/linux/ringo.desktop
+    dst: /usr/share/applications/ringo.desktop
+
+  - src: ./packaging/linux/ringo.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/ringo.svg
+
+  - src: ./packaging/linux/ringo.png
+    dst: /usr/share/icons/hicolor/256x256/apps/ringo.png
+
+  - src: ./LICENSE
+    dst: /usr/share/licenses/ringo/LICENSE
+
+overrides:
+  deb:
+    depends: [libx11-6, libice6, libsm6, libfontconfig1]
+  rpm:
+    depends: [libX11, libICE, libSM, fontconfig]
+  archlinux:
+    depends: [libx11, libice, libsm, fontconfig]
